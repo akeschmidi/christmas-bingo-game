@@ -2,143 +2,132 @@
 <html lang="de">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Weihnachts-Bingo!</title>
-
-        <!-- Bootstrap 5.3 CSS -->
-        <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-        />
-        <!-- Google Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
-        <!-- Font Awesome -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-        <!-- Custom CSS -->
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#8f0d26" />
+        <title>Weihnachts-Bingo-Show</title>
         <link rel="stylesheet" href="asset/partybingo.css" />
-
-        <!-- Favicon -->
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
-
-        <!-- Modernes HTML5 und IE-Support -->
-        <!--[if lt IE 9]>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
-        <![endif]-->
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>" />
     </head>
 
     <body>
-        <!-- Christmas Lights Decoration -->
-        <div class="christmas-light"></div>
+        <svg id="landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#7c0a22" />
+                    <stop offset=".5" stop-color="#c4162f" />
+                    <stop offset=".85" stop-color="#f0584c" />
+                </linearGradient>
+                <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fff4ec" />
+                    <stop offset="1" stop-color="#f3b9b0" />
+                </linearGradient>
+            </defs>
+            <rect width="1600" height="900" fill="url(#sky)" />
+            <circle cx="430" cy="360" r="330" fill="#e2394055" />
+            <circle cx="430" cy="360" r="235" fill="#f2605566" />
+            <!-- Wälder kommen aus partybingo.js -->
+            <g id="forest"></g>
+            <g class="sleigh" fill="none" stroke="#3b0713" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <symbol id="reindeer" viewBox="0 0 70 60" overflow="visible">
+                    <path fill="#3b0713" d="M12 30Q26 22 42 27L52 14L61 17Q64 20 60 21L55 22L48 36Q30 41 14 37Z" />
+                    <path d="M16 36L6 47M20 37L15 51M42 36L54 44M45 34L60 36M12 30L8 27" />
+                    <path stroke-width="2.4" d="M52 14Q46 8 48 1M48 8L42 5M54 14Q54 7 59 3M55 8L62 9" />
+                </symbol>
+                <use href="#reindeer" x="250" width="70" height="60" />
+                <use href="#reindeer" x="170" y="7" width="70" height="60" />
+                <use href="#reindeer" x="90" y="14" width="70" height="60" />
+                <path stroke-width="2" d="M64 42Q180 40 300 30" />
+                <path fill="#3b0713" d="M4 26Q10 48 24 52H58Q68 46 66 34Q56 44 40 38Q24 36 18 24Z" />
+                <path d="M6 62H62Q74 62 72 52M20 53V61M52 53V61" />
+                <path fill="#3b0713" d="M34 38Q30 18 42 16Q54 18 52 38ZM8 28Q2 10 16 8Q28 12 24 34Z" />
+                <circle cx="43" cy="11" r="5" fill="#3b0713" />
+                <circle cx="311" cy="18" r="3.5" fill="#ffc53d" stroke="none" />
+            </g>
+            <path fill="url(#snow)" d="M0 800C230 745 470 742 740 790S1290 850 1600 772V900H0Z" />
+        </svg>
+        <canvas id="snowfall" class="fx" aria-hidden="true"></canvas>
 
-        <header class="text-center py-4">
-            <h1 class="fw-bold">
-                Willkommen zur Weihnachts-Bingo Show
-            </h1>
-        </header>
+        <svg id="garland" aria-hidden="true"></svg>
 
-        <main class="container text-center">
-            <!-- Falling Snow Animation -->
-            <div class="snowflakes" aria-hidden="true">
-                <div class="snowflake">❄</div>
-                <div class="snowflake">❅</div>
-                <div class="snowflake">❆</div>
-                <div class="snowflake">❄</div>
-                <div class="snowflake">❅</div>
-                <div class="snowflake">❆</div>
-            </div>
+        <main>
+            <div class="dim" aria-hidden="true"></div>
+            <h1>Weihnachts-Bingo-Show</h1>
 
-            <!-- Anzeige der aktuellen Bingo-Nummer -->
-            <section class="my-4">
-                <div class="number-container">
-                    <div id="pingo-number" class="fw-bold">
-                        00
+            <section id="stage" aria-label="Lostrommel">
+                <div class="rays" aria-hidden="true"></div>
+                <div id="globe">
+                    <canvas id="drum-canvas" aria-hidden="true"></canvas>
+                    <svg class="base" viewBox="0 0 400 130" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="wood" x1="0" x2="1">
+                                <stop offset="0" stop-color="#0d5a41" />
+                                <stop offset=".3" stop-color="#1c8a63" />
+                                <stop offset="1" stop-color="#073326" />
+                            </linearGradient>
+                            <linearGradient id="brass" x1="0" x2="1">
+                                <stop offset="0" stop-color="#d9921c" />
+                                <stop offset=".3" stop-color="#ffe08a" />
+                                <stop offset="1" stop-color="#a86410" />
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="215" cy="119" rx="185" ry="11" fill="#8f0d2640" />
+                        <path fill="url(#wood)" d="M62 22C60 62 46 82 24 98V108Q200 128 376 108V98C354 82 340 62 338 22Z" />
+                        <path fill="url(#brass)" d="M56 12Q200 40 344 12V26Q200 54 56 26ZM22 96Q200 118 378 96V109Q200 131 22 109Z" />
+                        <g id="wreath"></g>
+                        <g stroke="#8f0d26" stroke-width="1.5" stroke-linejoin="round">
+                            <path fill="#b01226" d="M194 40L166 64L179 63L183 73L203 44ZM206 40L234 64L221 63L217 73L197 44Z" />
+                            <path fill="#e0263c" d="M198 34Q160 4 148 20Q144 42 152 50Q170 54 198 38ZM202 34Q240 4 252 20Q256 42 248 50Q230 54 202 38Z" />
+                            <path fill="#8f0d26" stroke="none" d="M190 36Q168 26 158 32Q172 34 190 38ZM210 36Q232 26 242 32Q228 34 210 38Z" />
+                            <rect x="190" y="27" width="20" height="18" rx="7" fill="#ff5a62" />
+                        </g>
+                    </svg>
+                    <p id="remaining"></p>
+                    <div id="pingo-live" aria-live="polite" aria-atomic="true">
+                        <div id="pingo-number" class="ball" hidden><span></span></div>
                     </div>
                 </div>
             </section>
 
-            <!-- Steuerungs-Buttons -->
-            <section id="buttons" class="my-4">
-                <button
-                    id="start-button"
-                    class="btn mx-2"
-                    aria-label="Starte das Spiel"
-                >
-                    Los geht's!
-                </button>
-                <button
-                    id="reset-button"
-                    class="btn mx-2"
-                    aria-label="Setze das Spiel zurück"
-                >
-                    Zurücksetzen
-                </button>
+            <section id="buttons" aria-label="Steuerung">
+                <button id="start-button" type="button"><span>Los geht’s!</span><svg class="snowcap" aria-hidden="true"></svg></button>
+                <button id="bingo-button" type="button">Bingo!</button>
+                <button id="reset-button" type="button">Zurücksetzen</button>
             </section>
 
-            <!-- Verlauf der Zahlen -->
-            <section class="my-4">
-                <h3 class="fw-semibold mb-3">Verlauf:</h3>
-                <div
-                    id="histories"
-                    class="row row-cols-3 row-cols-sm-4 row-cols-md-6 row-cols-lg-8 g-2 justify-content-center"
-                ></div>
-            </section>
-            
-            <!-- Number Verification Section -->
-            <section class="my-4">
-                <div class="row justify-content-center">
-                    <div class="col-md-6">
-                        <div class="number-check-container">
-                            <h3 class="fw-semibold mb-3">Nummer überprüfen:</h3>
-                            <form id="number-check-form" class="mt-3">
-                                <div class="input-group">
-                                    <input type="number" id="number-check-input" class="form-control" placeholder="Nummer eingeben (1-90)" min="1" max="90">
-                                    <button type="submit" class="btn check-btn">Prüfen</button>
-                                </div>
-                            </form>
-                            <div id="number-check-result" class="mt-3 text-center"></div>
-                        </div>
-                    </div>
+            <section id="card" aria-label="Bingotafel">
+                <svg class="snowcap" aria-hidden="true"></svg>
+                <div class="last">
+                    <h2>Zuletzt gezogen</h2>
+                    <ol id="histories"></ol>
                 </div>
+                <ol id="board" aria-label="Alle Zahlen von 1 bis 90"></ol>
+                <form id="number-check-form" novalidate>
+                    <label for="number-check-input">Zahl prüfen</label>
+                    <input type="number" id="number-check-input" inputmode="numeric" min="1" max="90" placeholder="1–90" autocomplete="off" />
+                    <button type="submit">Prüfen</button>
+                    <p id="number-check-result" role="status"></p>
+                </form>
             </section>
-
-            <!-- Festive Decoration -->
-            <div class="festive-decoration">
-                <span class="decoration-item">🎁</span>
-                <span class="decoration-item">🎄</span>
-                <span class="decoration-item">🤶</span>
-                <span class="decoration-item">🎅</span>
-                <span class="decoration-item">🎁</span>
-            </div>
         </main>
 
-        <!-- Audio -->
-        <audio id="drum" preload="auto">
-            <source src="asset/nc79078.mp3" type="audio/mp3" />
-            Ihr Browser unterstützt das Audio-Element nicht.
-        </audio>
+        <div id="bingo" hidden>
+            <div class="rays" aria-hidden="true"></div>
+            <div class="letters" role="img" aria-label="Bingo!"></div>
+            <p>Viel Spaß beim Auspacken! 😉</p>
+        </div>
 
-        <audio id="tusch" preload="auto">
-            <source src="asset/Bell.wav" type="audio/mp3" />
-            Ihr Browser unterstützt das Audio-Element nicht.
-        </audio>
+        <canvas id="confetti" class="fx" aria-hidden="true"></canvas>
 
-        <!-- Footer -->
-        <footer>
-            <div class="christmas-icons">
-                <span>🎄</span>
-                <span>🎁</span>
-                <span>⛄</span>
-            </div>
-            <p>Frohe Weihnachten! <i class="fa-solid fa-snowflake"></i> 2025</p>
-            <p><small>Tap the Start button to begin drawing bingo numbers</small></p>
-        </footer>
+        <dialog id="reset-dialog" aria-labelledby="reset-title">
+            <form method="dialog">
+                <h2 id="reset-title">Neues Spiel starten?</h2>
+                <p>Alle gezogenen Zahlen werden gelöscht und wandern zurück in die Schneekugel.</p>
+                <button value="cancel">Weiterspielen</button>
+                <button value="reset" class="danger">Zurücksetzen</button>
+            </form>
+        </dialog>
 
-        <!-- Bootstrap 5 JS und jQuery (falls benötigt) -->
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="asset/sounds.js"></script>
         <script src="asset/partybingo.js"></script>
     </body>
 </html>

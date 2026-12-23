@@ -2,20 +2,18 @@
 
 [![Live Demo](https://img.shields.io/badge/DEMO-LIVE-brightgreen.svg)](https://akeschmidi.github.io/christmas-bingo-game/)
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3.svg)](https://getbootstrap.com/)
-[![jQuery](https://img.shields.io/badge/jQuery-3.6.0-0769AD.svg)](https://jquery.com/)
 
 > Ein festliches Weihnachts-Bingo perfekt für Weihnachtsfeiern, "Schrottwichteln" oder gemütliche Bingo-Abende mit Freunden und Familie.
 
 ## ✨ Funktionen
 
-- 🎲 Zufallszahlengenerator von 1-90 mit Soundeffekten
-- 🔄 Dynamischer Button-Text, der sich nach der ersten Ziehung ändert
-- 🔍 Verifikationsfunktion zur Überprüfung gezogener Zahlen
-- ✅ Visuelle Hervorhebung verifizierter Zahlen
-- 🎅 Wunderschönes weihnachtliches Design mit Animationen und Effekten
-- 📱 Vollständig responsives Design für alle Geräte
-- 💾 Spielstand wird im Browser-LocalStorage gespeichert
+- 🔮 Schneekugel als Lostrommel: Darin liegen genau die Kugeln, die noch nicht gezogen wurden
+- 🎱 Zahlen von 1 bis 90 mit Trommelwirbel, Tusch und Konfetti
+- 📋 Bingotafel mit allen 90 Zahlen und der Reihenfolge der Ziehung
+- 🔍 Prüfen, ob eine Zahl schon gezogen wurde, mit Hervorhebung auf der Tafel
+- 📱 Passt sich an Handy, Laptop, Beamer und Fernseher an
+- 💾 Spielstand bleibt im Browser gespeichert
+- 📴 Läuft komplett ohne Internet
 
 ## 🔴 Live Demo
 
@@ -49,22 +47,20 @@ open index.html
 
 ## 🎮 Spielanleitung
 
-1. Klicken Sie auf "Start", um mit der Ziehung der Zahlen zu beginnen
-2. Klicken Sie auf "Stop", um eine Zufallszahl zu ziehen
-3. Nach der ersten Ziehung ändert sich der Button-Text zu "Nächste Zahl"
-4. Verwenden Sie das Überprüfungsformular, um zu kontrollieren, ob eine bestimmte Zahl bereits gezogen wurde
-5. Klicken Sie auf hervorgehobene Zahlen, um die Hervorhebung zu entfernen
-6. Klicken Sie auf "Reset", um ein neues Spiel zu starten
+1. Klicken Sie auf "Los geht's!", um die Schneekugel aufzuwirbeln
+2. Klicken Sie auf "Stopp!", um eine Zahl zu ziehen
+3. Weiter geht es mit "Nächste Zahl" (auch per Leertaste, solange der Knopf ausgewählt ist)
+4. Ruft jemand "Bingo!", geben Sie die Zahlen unter "Zahl prüfen" ein
+5. Stimmt alles, startet "Bingo!" die Feier (Klick oder Esc beendet sie)
+6. Klicken Sie auf eine hervorgehobene Zahl, um die Hervorhebung zu entfernen
+7. "Zurücksetzen" startet nach einer Rückfrage ein neues Spiel
 
 ## 🛠️ Technologien
 
-- HTML5
-- CSS3 mit fortgeschrittenen Animationen
-- JavaScript (ES6+)
-- Bootstrap 5.3
-- jQuery 3.6.0
-- Font Awesome 6.4.0
-- Google Fonts (Montserrat)
+- HTML, CSS und JavaScript ohne Frameworks und ohne Build
+- Canvas für Schneekugel, Schnee und Konfetti
+- Web Audio für alle Klänge, live erzeugt und ohne Verzögerung
+- Schriften Unbounded und Outfit (SIL Open Font License), lokal eingebunden
 
 ## 📄 Lizenz
 
